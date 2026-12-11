@@ -20,7 +20,7 @@ or want your email and a credit card.
 
 Students’ inability to understand math lectures is one of the major reasons to why many Filipino and students all around the world struggle with mathematics (Anqui-Laja & Laja, 2022).
 
-Specifically, in our case Algebra and Geometry. Algebra is known as difficult subject because they fail to analyze and understand symbols and correct syntax (Gunawardena, 2009).
+Specifically, in our case Algebra and Geometry. Algebra is known as difficult subject because they fail to analyze and understand symbols and correct syntax (Egodawatte, 2009).
 
 Geometry is also considered hard because students find it difficult to identify variables and apply logic to problems (Fulshear, 2026).
 
