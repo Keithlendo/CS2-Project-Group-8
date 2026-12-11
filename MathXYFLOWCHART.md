@@ -12,43 +12,44 @@ flowchart TD
     GeoCheckTrack -->|Yes| Geo["Load Geometry track: Area, Distance, Angles"]
     GeoCheckTrack -->|No| GeneralTopic["Load general topic / custom problem context"]
 
-    LoadFile --> Mode{"Select dashboard option"}
-    Alg --> Mode
-    Geo --> Mode
-    GeneralTopic --> Mode
+    LoadFile --> OptNotes{"Choose Description & Equations?"}
+    Alg --> OptNotes
+    Geo --> OptNotes
+    GeneralTopic --> OptNotes
 
-    Mode -->|Description & Equations| Overview["AI generates topic overview & key formulas"]
+    OptNotes -->|Yes| Overview["AI generates topic overview & key formulas"]
     Overview --> DisplayNotes[/"Display descriptions and equations"/]
-    DisplayNotes --> ModeDone["Ready for chat or practice"]
+    DisplayNotes --> ChatCheck
 
-    Mode -->|Solve Custom Problem| SolveAI["AI parses & solves custom problem step-by-step"]
+    OptNotes -->|No| OptSolve{"Choose Solve Custom Problem?"}
+    OptSolve -->|Yes| SolveAI["AI parses & solves custom problem step-by-step"]
     SolveAI --> DisplaySteps[/"Display step-by-step solution"/]
     DisplaySteps --> GeoCheck{"Is it Geometry?"}
     GeoCheck -->|Yes| PlotGraph[/"Render matplotlib visual diagram"/]
-    GeoCheck -->|No| ModeDone
-    PlotGraph --> ModeDone
+    GeoCheck -->|No| ChatCheck
+    PlotGraph --> ChatCheck
 
-    ModeDone --> ChatCheck{"Use side AI chat log?"}
+    OptSolve -->|No| GenPractice
+
+    ChatCheck{"Use side AI chat log?"}
     ChatCheck -->|Yes| ChatInput[/"Input follow-up question in AI chat prompt"/]
     ChatInput --> ChatReply[/"Display AI chat explanation"/]
     ChatReply --> MoreChat{"Ask another chat question?"}
     MoreChat -->|Yes| ChatInput
     MoreChat -->|No| PracticePrompt{"Ready for practice?"}
-
     ChatCheck -->|No| PracticePrompt
-    Mode -->|Practice Problems| GenPractice
 
-    PracticePrompt -->|No| SaveCheck
     PracticePrompt -->|Yes| GenPractice["AI generates practice problems for current topic"]
+    PracticePrompt -->|No| SaveCheck
 
     GenPractice --> StudentWork[/"Student submits answers"/]
     StudentWork --> AICheck["AI evaluates answers & identifies steps"]
     AICheck --> IsCorrect{"Are answers correct?"}
 
-    IsCorrect -->|Incorrect| Hint["Flag specific error & provide targeted hint"]
+    IsCorrect -->|No| Hint["Flag specific error & provide targeted hint"]
     Hint --> StudentWork
 
-    IsCorrect -->|Correct| FullSol[/"Display full step-by-step solution"/]
+    IsCorrect -->|Yes| FullSol[/"Display full step-by-step solution"/]
     FullSol --> Mastery{"Mastery criteria met?"}
     Mastery -->|No| GenPractice
     Mastery -->|Yes| Report[/"Display topic summary & mastery report"/]
