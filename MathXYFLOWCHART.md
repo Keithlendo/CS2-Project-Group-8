@@ -1,4 +1,4 @@
-mermaid```
+```mermaid
 flowchart TD
     Start(["Student opens MathXY Dashboard"]) --> LoadCheck{"Load saved topic?"}
 
