@@ -25,6 +25,7 @@ Specifically, in our case Algebra and Geometry. Algebra is known as difficult su
 Geometry is also considered hard because students find it difficult to identify variables and apply logic to problems (Fulshear, 2026).
 
 References:
+
 Anqui-Laja, A. & Laja, L. (2022). The Causes of Failure in Basic Mathematics at the College Stage. Psychology and Education: A Multidisciplinary Journal, 5(9), 1-8. http://doi.org/10.5281/zenodo.7352857
 
 Gunawardena, E. (2009). Is algebra really difficult for all students? https://www.researchgate.net/publication/41119129_Is_algebra_really_difficult_for_all_students
